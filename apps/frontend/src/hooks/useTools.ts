@@ -3,8 +3,8 @@
  * Properly typed to match backend responses
  */
 
-import { useQuery } from '@tanstack/react-query';
-import { getTools, searchTools, getToolBySlug, getRelatedTools } from '@/lib/api';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { getTools, searchTools, getToolBySlug, getRelatedTools, createTool, updateTool, deleteTool } from '@/lib/api';
 import type { ToolFilters, ToolsListResponse, ToolsSearchResponse, ToolDetailResponse, Tool } from '@/types/tool';
 
 /**
@@ -47,5 +47,44 @@ export const useRelatedTools = (slug: string) => {
         queryKey: ['tools', slug, 'related'],
         queryFn: () => getRelatedTools(slug),
         enabled: !!slug,
+    });
+};
+
+/**
+ * Create tool mutation
+ */
+export const useCreateTool = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (data: Partial<Tool>) => createTool(data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['tools'] });
+        },
+    });
+};
+
+/**
+ * Update tool mutation
+ */
+export const useUpdateTool = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, data }: { id: string; data: Partial<Tool> }) => updateTool(id, data),
+        onSuccess: (_, variables) => {
+            queryClient.invalidateQueries({ queryKey: ['tools'] });
+        },
+    });
+};
+
+/**
+ * Delete tool mutation
+ */
+export const useDeleteTool = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) => deleteTool(id),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['tools'] });
+        },
     });
 };

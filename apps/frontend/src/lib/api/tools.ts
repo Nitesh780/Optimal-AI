@@ -37,3 +37,24 @@ export const getToolBySlug = (slug: string): Promise<ToolDetailResponse> => {
 export const getRelatedTools = (slug: string): Promise<{ success: boolean; data: Tool[] }> => {
     return api.get(`/tools/${slug}/related`);
 };
+
+/**
+ * Admin: Create tool
+ */
+export const createTool = (data: Partial<Tool>): Promise<{ success: boolean; data: Tool; message: string }> => {
+    return api.post('/admin/tools', data);
+};
+
+/**
+ * Admin: Update tool
+ */
+export const updateTool = (id: string, data: Partial<Tool>): Promise<{ success: boolean; data: Tool; message: string }> => {
+    return api.patch(`/admin/tools/${id}`, data);
+};
+
+/**
+ * Admin: Delete tool
+ */
+export const deleteTool = (id: string): Promise<{ success: boolean; message: string }> => {
+    return api.delete(`/admin/tools/${id}`);
+};
