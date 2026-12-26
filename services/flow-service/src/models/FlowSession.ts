@@ -112,4 +112,4 @@ FlowSessionSchema.index({ createdAt: -1 });
 FlowSessionSchema.index({ updatedAt: 1 }, { expireAfterSeconds: 7 * 24 * 60 * 60 });
 
 // Export model
-export const FlowSession = mongoose.model<IFlowSession>('FlowSession', FlowSessionSchema);
+export const FlowSession = (mongoose.models.FlowSession as mongoose.Model<IFlowSession>) || mongoose.model<IFlowSession>('FlowSession', FlowSessionSchema);

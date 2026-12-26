@@ -5,6 +5,14 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "db": ["packages/db/src"],
+      "logger": ["packages/logger/src"],
+      "errors": ["packages/errors/src"],
+      "@decidrai/auth": ["packages/auth/src"],
+      "types": ["packages/types/src"]
+    }
   }
 }

@@ -3,8 +3,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
 import mongoose from 'mongoose';
-import { connectMongo } from 'db';
-import { getRedisClient } from 'db';
+import { connectMongo, getRedisClient } from 'db';
 import recommendationRoutes from './routes/recommendation.routes';
 import { createRequestLogger } from 'logger';
 

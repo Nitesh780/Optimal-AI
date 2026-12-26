@@ -1,14 +1,15 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { slugify } from '../utils/slugify';
 
 // Question option interface
-interface QuestionOption {
+export interface QuestionOption {
     label: string;
     value: string;
     tags: string[];
 }
 
 // Question interface
-interface FlowQuestion {
+export interface FlowQuestion {
     id: string;
     text: string;
     type: 'single' | 'multiple' | 'range' | 'text';
@@ -24,7 +25,7 @@ interface FlowQuestion {
 }
 
 // Scoring weights interface
-interface ScoringWeights {
+export interface ScoringWeights {
     price: number;
     learningCurve: number;
     features: number;
@@ -218,13 +219,11 @@ FlowSchema.index({ popularity: -1 });
 FlowSchema.index({ createdAt: -1 });
 
 // Generate slug from title
-import { slugify } from '../utils/slugify';
-
-FlowSchema.pre('validate', function () {
+FlowSchema.pre('validate', function (this: IFlow) {
     if (this.title && !this.slug) {
         this.slug = slugify(this.title);
     }
 });
 
 // Export model
-export const Flow = mongoose.model<IFlow>('Flow', FlowSchema);
+export const Flow = (mongoose.models.Flow as mongoose.Model<IFlow>) || mongoose.model<IFlow>('Flow', FlowSchema);
